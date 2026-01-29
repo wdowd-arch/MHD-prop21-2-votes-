@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marblehead's Proposition 2½ voting history | The Marblehead Independent</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --independent-red: #C2261D;
+            --harbor-black: #1E1F21;
+            --shell-white: #FDF9F4;
+            --slate-blue: #375E97;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background-color: var(--shell-white);
+            color: var(--harbor-black);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #e0dcd6;
+        }
+        
+        .masthead {
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .masthead .the-marblehead {
+            color: var(--harbor-black);
+        }
+        
+        .masthead .independent {
+            color: var(--independent-red);
+            font-weight: bold;
+        }
+        
+        h1 {
+            font-size: 42px;
+            font-weight: normal;
+            color: var(--harbor-black);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            color: #555;
+            font-style: italic;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border: 1px solid #e0dcd6;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 48px;
+            font-weight: normal;
+            color: var(--harbor-black);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+        
+        .stat-number.red {
+            color: var(--independent-red);
+        }
+        
+        .stat-number.blue {
+            color: var(--slate-blue);
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+            font-family: Georgia, 'Times New Roman', serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Section Headers */
+        h2 {
+            font-size: 28px;
+            font-weight: normal;
+            color: var(--harbor-black);
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--independent-red);
+        }
+        
+        /* Chart Section */
+        .chart-section {
+            margin-bottom: 48px;
+        }
+        
+        .chart-container {
+            background: white;
+            padding: 32px;
+            border: 1px solid #e0dcd6;
+        }
+        
+        .chart-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .chart-label {
+            width: 60px;
+            font-size: 14px;
+            color: #666;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .chart-bar-container {
+            flex: 1;
+            height: 28px;
+            display: flex;
+            background: #f0ece6;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        
+        .chart-bar-passed {
+            background: var(--slate-blue);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            color: white;
+            font-size: 12px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .chart-bar-failed {
+            background: var(--independent-red);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            padding-left: 8px;
+            color: white;
+            font-size: 12px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .chart-values {
+            width: 100px;
+            text-align: right;
+            font-size: 13px;
+            font-family: Georgia, 'Times New Roman', serif;
+            color: #666;
+            padding-left: 12px;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e0dcd6;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 2px;
+        }
+        
+        .legend-color.passed {
+            background: var(--slate-blue);
+        }
+        
+        .legend-color.failed {
+            background: var(--independent-red);
+        }
+        
+        /* Type Breakdown */
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+        
+        .type-card {
+            background: white;
+            padding: 28px;
+            border: 1px solid #e0dcd6;
+        }
+        
+        .type-name {
+            font-size: 18px;
+            color: var(--harbor-black);
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e0dcd6;
+        }
+        
+        .type-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        
+        .type-stat {
+            text-align: center;
+        }
+        
+        .type-stat-number {
+            font-size: 28px;
+            color: var(--harbor-black);
+        }
+        
+        .type-stat-label {
+            font-size: 12px;
+            color: #888;
+            font-family: Georgia, 'Times New Roman', serif;
+            text-transform: uppercase;
+        }
+        
+        .type-pass-rate {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e0dcd6;
+        }
+        
+        .pass-rate-bar {
+            height: 8px;
+            background: #e0dcd6;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        
+        .pass-rate-fill {
+            height: 100%;
+            background: var(--slate-blue);
+            border-radius: 4px;
+        }
+        
+        .pass-rate-text {
+            font-size: 13px;
+            color: #666;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        /* Timeline */
+        .timeline-section {
+            margin-bottom: 48px;
+        }
+        
+        .decade-group {
+            margin-bottom: 32px;
+        }
+        
+        .decade-header {
+            font-size: 20px;
+            color: var(--harbor-black);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0dcd6;
+        }
+        
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+            gap: 6px;
+        }
+        
+        .timeline-item {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-family: Georgia, 'Times New Roman', serif;
+            border-radius: 3px;
+            cursor: pointer;
+            position: relative;
+            transition: transform 0.15s ease;
+        }
+        
+        .timeline-item:active {
+            transform: scale(0.95);
+        }
+        
+        .timeline-item.passed {
+            background: var(--slate-blue);
+            color: white;
+        }
+        
+        .timeline-item.failed {
+            background: var(--independent-red);
+            color: white;
+        }
+        
+        .timeline-item:hover::after,
+        .timeline-item:focus::after,
+        .timeline-item.tooltip-active::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--harbor-black);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            white-space: nowrap;
+            z-index: 10;
+            margin-bottom: 6px;
+            pointer-events: none;
+        }
+        
+        /* Tooltip arrow */
+        .timeline-item:hover::before,
+        .timeline-item:focus::before,
+        .timeline-item.tooltip-active::before {
+            content: '';
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 6px solid transparent;
+            border-top-color: var(--harbor-black);
+            margin-bottom: -6px;
+            z-index: 11;
+            pointer-events: none;
+        }
+        
+        /* Data Table */
+        .table-section {
+            margin-bottom: 48px;
+        }
+        
+        .table-container {
+            background: white;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e0dcd6;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        
+        .hide-mobile {
+            /* Visible by default */
+        }
+        
+        thead {
+            background: var(--harbor-black);
+            color: white;
+        }
+        
+        th {
+            padding: 14px 12px;
+            text-align: left;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: normal;
+            font-size: 13px;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e0dcd6;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:nth-child(even) {
+            background: #faf8f5;
+        }
+        
+        .result-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-family: Georgia, 'Times New Roman', serif;
+            font-weight: 500;
+        }
+        
+        .result-badge.passed {
+            background: var(--slate-blue);
+            color: white;
+        }
+        
+        .result-badge.failed {
+            background: var(--independent-red);
+            color: white;
+        }
+        
+        .vote-margin.positive {
+            color: var(--slate-blue);
+        }
+        
+        .vote-margin.negative {
+            color: var(--independent-red);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding-top: 32px;
+            border-top: 1px solid #e0dcd6;
+            font-size: 14px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+        
+        footer .the-marblehead {
+            color: var(--harbor-black);
+        }
+        
+        footer .independent {
+            color: var(--independent-red);
+            font-weight: bold;
+        }
+        
+        /* Responsive */
+        @media (max-width: 900px) {
+            .type-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .table-container {
+                font-size: 13px;
+            }
+            
+            th, td {
+                padding: 10px 8px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+            
+            .stat-card {
+                padding: 16px;
+            }
+            
+            .stat-number {
+                font-size: 36px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            h2 {
+                font-size: 22px;
+            }
+            
+            .subtitle {
+                font-size: 16px;
+            }
+            
+            .chart-container {
+                padding: 20px 16px;
+            }
+            
+            .chart-label {
+                width: 50px;
+                font-size: 12px;
+            }
+            
+            .chart-values {
+                width: 60px;
+                font-size: 11px;
+            }
+            
+            .chart-bar-passed, .chart-bar-failed {
+                font-size: 10px;
+            }
+            
+            .type-card {
+                padding: 20px;
+            }
+            
+            .type-stats {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+            
+            .type-stat {
+                flex: 1 1 40%;
+                min-width: 70px;
+            }
+            
+            .type-stat-number {
+                font-size: 24px;
+            }
+            
+            .timeline-grid {
+                grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+                gap: 4px;
+            }
+            
+            .timeline-item {
+                font-size: 10px;
+            }
+            
+            /* Touch-friendly tooltips for mobile */
+            .timeline-item:hover::after,
+            .timeline-item:hover::before {
+                display: none !important;
+            }
+            
+            .timeline-item.tooltip-active::after {
+                display: block !important;
+                content: attr(data-tooltip) !important;
+                font-size: 10px;
+                padding: 6px 10px;
+                max-width: 200px;
+                white-space: normal;
+                text-align: center;
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                background: var(--harbor-black);
+                color: white;
+                border-radius: 4px;
+                z-index: 10;
+                margin-bottom: 6px;
+            }
+            
+            .timeline-item.tooltip-active::before {
+                display: block !important;
+                content: '' !important;
+                position: absolute;
+                bottom: 100%;
+                left: 50%;
+                transform: translateX(-50%);
+                border: 6px solid transparent;
+                border-top-color: var(--harbor-black);
+                margin-bottom: -6px;
+                z-index: 11;
+            }
+            
+            .table-container {
+                margin: 0;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px 6px;
+            }
+            
+            .hide-mobile {
+                display: none;
+            }
+            
+            section[style*="margin-bottom: 48px"] > div {
+                padding: 20px !important;
+            }
+            
+            section[style*="margin-bottom: 48px"] p {
+                font-size: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px 12px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .subtitle {
+                font-size: 14px;
+            }
+            
+            .stats-grid {
+                gap: 8px;
+            }
+            
+            .stat-card {
+                padding: 12px;
+            }
+            
+            .stat-number {
+                font-size: 28px;
+            }
+            
+            .stat-label {
+                font-size: 11px;
+            }
+            
+            .chart-label {
+                width: 40px;
+                font-size: 11px;
+            }
+            
+            .chart-values {
+                display: none;
+            }
+            
+            .timeline-grid {
+                grid-template-columns: repeat(auto-fill, minmax(32px, 1fr));
+            }
+            
+            .timeline-item {
+                font-size: 9px;
+            }
+            
+            .decade-header {
+                font-size: 16px;
+            }
+            
+            .type-stat-number {
+                font-size: 20px;
+            }
+            
+            .type-stat-label {
+                font-size: 10px;
+            }
+        }
+        
+        /* Ensure smooth embedding in Ghost */
+        .container {
+            max-width: 100%;
+            width: 100%;
+        }
+        
+        @media (min-width: 1100px) {
+            .container {
+                max-width: 1100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Marblehead's Proposition 2½ voting history</h1>
+            <div class="subtitle">44 years of ballot questions, 1982–2025</div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">114</div>
+                <div class="stat-label">Total Questions</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number blue">76</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number red">38</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">67%</div>
+                <div class="stat-label">Pass Rate</div>
+            </div>
+        </div>
+        
+        <section class="chart-section">
+            <h2>Results by decade</h2>
+            <div class="chart-container">
+                <div class="chart-row">
+                    <div class="chart-label">1980s</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-passed" style="width: 33%;">4</div>
+                        <div class="chart-bar-failed" style="width: 67%;">8</div>
+                    </div>
+                    <div class="chart-values">4 / 8</div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">1990s</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-passed" style="width: 58%;">19</div>
+                        <div class="chart-bar-failed" style="width: 42%;">14</div>
+                    </div>
+                    <div class="chart-values">19 / 14</div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">2000s</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-passed" style="width: 91%;">31</div>
+                        <div class="chart-bar-failed" style="width: 9%;">3</div>
+                    </div>
+                    <div class="chart-values">31 / 3</div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">2010s</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-passed" style="width: 61%;">17</div>
+                        <div class="chart-bar-failed" style="width: 39%;">11</div>
+                    </div>
+                    <div class="chart-values">17 / 11</div>
+                </div>
+                <div class="chart-row">
+                    <div class="chart-label">2020s</div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-passed" style="width: 71%;">5</div>
+                        <div class="chart-bar-failed" style="width: 29%;">2</div>
+                    </div>
+                    <div class="chart-values">5 / 2</div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color passed"></div>
+                        <span>Passed</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color failed"></div>
+                        <span>Failed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section>
+            <h2>Results by question type</h2>
+            <div class="type-grid">
+                <div class="type-card">
+                    <div class="type-name">Debt exclusions</div>
+                    <div class="type-stats">
+                        <div class="type-stat">
+                            <div class="type-stat-number">84</div>
+                            <div class="type-stat-label">Total</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--slate-blue);">68</div>
+                            <div class="type-stat-label">Passed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--independent-red);">16</div>
+                            <div class="type-stat-label">Failed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number">81%</div>
+                            <div class="type-stat-label">Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-name">Operating overrides</div>
+                    <div class="type-stats">
+                        <div class="type-stat">
+                            <div class="type-stat-number">21</div>
+                            <div class="type-stat-label">Total</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--slate-blue);">3</div>
+                            <div class="type-stat-label">Passed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--independent-red);">18</div>
+                            <div class="type-stat-label">Failed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number">14%</div>
+                            <div class="type-stat-label">Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="type-card">
+                    <div class="type-name">Capital exclusions</div>
+                    <div class="type-stats">
+                        <div class="type-stat">
+                            <div class="type-stat-number">9</div>
+                            <div class="type-stat-label">Total</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--slate-blue);">5</div>
+                            <div class="type-stat-label">Passed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number" style="color: var(--independent-red);">4</div>
+                            <div class="type-stat-label">Failed</div>
+                        </div>
+                        <div class="type-stat">
+                            <div class="type-stat-number">56%</div>
+                            <div class="type-stat-label">Pass Rate</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="timeline-section">
+            <h2>Every vote at a glance</h2>
+            <p style="margin-bottom: 24px; color: #666;">Each square represents one ballot question. Hover to see details.</p>
+            
+            <div class="decade-group">
+                <div class="decade-header">1980s</div>
+                <div class="timeline-grid">
+                    <div class="timeline-item passed" data-tooltip="1982: Pipe infrastructure – Passed 68.7%">82</div>
+                    <div class="timeline-item passed" data-tooltip="1988: School budget – Passed 50.5%">88</div>
+                    <div class="timeline-item passed" data-tooltip="1988: School roof – Passed 50.3%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1988: School roof – Failed 50%">88</div>
+                    <div class="timeline-item passed" data-tooltip="1988: Science lab – Passed 50.3%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1988: School renovations – Failed 49.7%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1988: HS roof – Failed 49.6%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1988: Village School – Failed 49.1%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1988: School roof – Failed 49.1%">88</div>
+                    <div class="timeline-item failed" data-tooltip="1989: School budget – Failed 49.4%">89</div>
+                    <div class="timeline-item failed" data-tooltip="1989: Science lab – Failed 49.4%">89</div>
+                    <div class="timeline-item failed" data-tooltip="1989: School roof – Failed 48.5%">89</div>
+                </div>
+            </div>
+            
+            <div class="decade-group">
+                <div class="decade-header">1990s</div>
+                <div class="timeline-grid">
+                    <div class="timeline-item passed" data-tooltip="1990: Heating repairs – Passed 54.6%">90</div>
+                    <div class="timeline-item failed" data-tooltip="1990: Tax increase – Failed 37%">90</div>
+                    <div class="timeline-item failed" data-tooltip="1991: Meals on Wheels – Failed 47.8%">91</div>
+                    <div class="timeline-item failed" data-tooltip="1991: School budget – Failed 45.5%">91</div>
+                    <div class="timeline-item failed" data-tooltip="1991: Town budget – Failed 41.9%">91</div>
+                    <div class="timeline-item failed" data-tooltip="1992: Town budget – Failed 44.2%">92</div>
+                    <div class="timeline-item failed" data-tooltip="1992: School budget – Failed 46.7%">92</div>
+                    <div class="timeline-item failed" data-tooltip="1992: Town budget – Failed 44.2%">92</div>
+                    <div class="timeline-item failed" data-tooltip="1993: School budget – Failed 38.5%">93</div>
+                    <div class="timeline-item failed" data-tooltip="1993: Town budget – Failed 33.1%">93</div>
+                    <div class="timeline-item failed" data-tooltip="1994: School budget – Failed 40.1%">94</div>
+                    <div class="timeline-item failed" data-tooltip="1994: Town budget – Failed 37%">94</div>
+                    <div class="timeline-item passed" data-tooltip="1995: School roof – Passed 57.3%">95</div>
+                    <div class="timeline-item passed" data-tooltip="1995: Computers – Passed 56.8%">95</div>
+                    <div class="timeline-item passed" data-tooltip="1995: Town repairs – Passed 56%">95</div>
+                    <div class="timeline-item passed" data-tooltip="1995: Equipment – Passed 56.3%">95</div>
+                    <div class="timeline-item passed" data-tooltip="1995: School renovations – Passed 56.1%">95</div>
+                    <div class="timeline-item failed" data-tooltip="1995: Override – Failed 46.2%">95</div>
+                    <div class="timeline-item failed" data-tooltip="1996: School override – Failed 44.8%">96</div>
+                    <div class="timeline-item passed" data-tooltip="1996: Surface drain – Passed">96</div>
+                    <div class="timeline-item passed" data-tooltip="1996: Computers – Passed 54.2%">96</div>
+                    <div class="timeline-item passed" data-tooltip="1996: School renovations – Passed 52.8%">96</div>
+                    <div class="timeline-item passed" data-tooltip="1996: Fire equipment – Passed 50.7%">96</div>
+                    <div class="timeline-item failed" data-tooltip="1997: Override – Failed 41.2%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1997: School repairs – Passed 62.6%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1997: Town repairs – Passed 61.5%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1997: Equipment – Passed 61.4%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1997: School roof – Passed 60.6%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1997: Computers – Passed 59.8%">97</div>
+                    <div class="timeline-item passed" data-tooltip="1998: HS planning – Passed 61.9%">98</div>
+                    <div class="timeline-item passed" data-tooltip="1998: School repairs – Passed 61.2%">98</div>
+                    <div class="timeline-item passed" data-tooltip="1999: New HS – Passed 61%">99</div>
+                    <div class="timeline-item passed" data-tooltip="1999: School roof – Passed 51.4%">99</div>
+                </div>
+            </div>
+            
+            <div class="decade-group">
+                <div class="decade-header">2000s</div>
+                <div class="timeline-grid">
+                    <div class="timeline-item passed" data-tooltip="2000: Town repairs – Passed 55.3%">00</div>
+                    <div class="timeline-item passed" data-tooltip="2000: School repairs – Passed 54.9%">00</div>
+                    <div class="timeline-item passed" data-tooltip="2000: Computers – Passed 54%">00</div>
+                    <div class="timeline-item passed" data-tooltip="2000: Equipment – Passed 53.7%">00</div>
+                    <div class="timeline-item failed" data-tooltip="2000: Override – Failed 41.5%">00</div>
+                    <div class="timeline-item passed" data-tooltip="2001: Walls/fences – Passed 59.9%">01</div>
+                    <div class="timeline-item passed" data-tooltip="2001: Tennis courts – Passed 57.2%">01</div>
+                    <div class="timeline-item passed" data-tooltip="2001: Drainage – Passed 61.1%">01</div>
+                    <div class="timeline-item passed" data-tooltip="2001: Fort Sewall – Passed 60.8%">01</div>
+                    <div class="timeline-item passed" data-tooltip="2001: Town repairs – Passed 59.5%">01</div>
+                    <div class="timeline-item failed" data-tooltip="2001: Tucker's Wharf – Failed 47.4%">01</div>
+                    <div class="timeline-item passed" data-tooltip="2002: School repairs – Passed 59.1%">02</div>
+                    <div class="timeline-item passed" data-tooltip="2002: Town repairs – Passed 58.4%">02</div>
+                    <div class="timeline-item passed" data-tooltip="2002: Equipment – Passed 57.8%">02</div>
+                    <div class="timeline-item passed" data-tooltip="2003: Landfill – Passed 53.6%">03</div>
+                    <div class="timeline-item passed" data-tooltip="2003: Town repairs – Passed 59.4%">03</div>
+                    <div class="timeline-item passed" data-tooltip="2003: Override – Passed 56.8%">03</div>
+                    <div class="timeline-item passed" data-tooltip="2004: Equipment – Passed 55.5%">04</div>
+                    <div class="timeline-item passed" data-tooltip="2004: Computers – Passed 54.8%">04</div>
+                    <div class="timeline-item passed" data-tooltip="2005: Robinson Farm – Passed 52.5%">05</div>
+                    <div class="timeline-item passed" data-tooltip="2005: Landfill – Passed 56.1%">05</div>
+                    <div class="timeline-item passed" data-tooltip="2005: Equipment – Passed 56.4%">05</div>
+                    <div class="timeline-item passed" data-tooltip="2005: Town repairs – Passed 55.4%">05</div>
+                    <div class="timeline-item passed" data-tooltip="2005: Override – Passed 52.8%">05</div>
+                    <div class="timeline-item passed" data-tooltip="2006: Equipment – Passed 52%">06</div>
+                    <div class="timeline-item passed" data-tooltip="2006: School repairs – Passed 55.3%">06</div>
+                    <div class="timeline-item passed" data-tooltip="2006: Computers – Passed 53.9%">06</div>
+                    <div class="timeline-item passed" data-tooltip="2007: Landfill cap – Passed 66.9%">07</div>
+                    <div class="timeline-item passed" data-tooltip="2007: Causeway seawall – Passed 59.6%">07</div>
+                    <div class="timeline-item passed" data-tooltip="2007: Library – Passed 59.7%">07</div>
+                    <div class="timeline-item passed" data-tooltip="2008: Glover study – Passed 64.3%">08</div>
+                    <div class="timeline-item passed" data-tooltip="2008: Village School – Passed 65.4%">08</div>
+                    <div class="timeline-item passed" data-tooltip="2009: Landfill – Passed 70.7%">09</div>
+                    <div class="timeline-item failed" data-tooltip="2009: Stony Brook – Failed 38.7%">09</div>
+                </div>
+            </div>
+            
+            <div class="decade-group">
+                <div class="decade-header">2010s</div>
+                <div class="timeline-grid">
+                    <div class="timeline-item failed" data-tooltip="2010: Landfill closure – Failed 33.5%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Landfill monitoring – Failed 41.8%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Stony Brook – Failed 41.3%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Sidewalk – Failed 28.1%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Pleasant St land – Failed 32.4%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Pleasant St corridor – Failed 32.2%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Library – Failed 36.1%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Piper Field turf – Failed 29.6%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Glover School – Failed 49.4%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2010: Village School tech – Failed 37.9%">10</div>
+                    <div class="timeline-item failed" data-tooltip="2011: Old Town House – Failed 41.5%">11</div>
+                    <div class="timeline-item passed" data-tooltip="2011: Landfill – Passed 57.3%">11</div>
+                    <div class="timeline-item passed" data-tooltip="2011: Landfill/Stony Brook – Passed 56%">11</div>
+                    <div class="timeline-item passed" data-tooltip="2011: Glover School – Passed 55.2%">11</div>
+                    <div class="timeline-item passed" data-tooltip="2012: Storm sewers – Passed 69.1%">12</div>
+                    <div class="timeline-item passed" data-tooltip="2012: Fire truck – Passed 55.3%">12</div>
+                    <div class="timeline-item passed" data-tooltip="2012: Old Town House – Passed 57.4%">12</div>
+                    <div class="timeline-item passed" data-tooltip="2012: Lead Mills – Passed 65%">12</div>
+                    <div class="timeline-item passed" data-tooltip="2013: Abbot Hall – Passed 70.6%">13</div>
+                    <div class="timeline-item passed" data-tooltip="2013: Green St – Passed 58.7%">13</div>
+                    <div class="timeline-item passed" data-tooltip="2015: Transfer station – Passed 74.4%">15</div>
+                    <div class="timeline-item passed" data-tooltip="2016: Gerry School study – Passed 71.3%">16</div>
+                    <div class="timeline-item passed" data-tooltip="2016: Fire pumper – Passed 79.3%">16</div>
+                    <div class="timeline-item passed" data-tooltip="2018: Seawalls/fences – Passed 82.6%">18</div>
+                    <div class="timeline-item passed" data-tooltip="2018: Abbot Hall – Passed 71.3%">18</div>
+                    <div class="timeline-item passed" data-tooltip="2019: Bell School – Passed 63.5%">19</div>
+                    <div class="timeline-item passed" data-tooltip="2019: Fort Sewall – Passed 83.2%">19</div>
+                    <div class="timeline-item passed" data-tooltip="2019: Tree planting – Passed 67.8%">19</div>
+                </div>
+            </div>
+            
+            <div class="decade-group">
+                <div class="decade-header">2020s</div>
+                <div class="timeline-grid">
+                    <div class="timeline-item passed" data-tooltip="2021: Fire pumper – Passed 79.2%">21</div>
+                    <div class="timeline-item passed" data-tooltip="2021: Library – Passed 69.1%">21</div>
+                    <div class="timeline-item passed" data-tooltip="2022: Infrastructure – Passed 60.6%">22</div>
+                    <div class="timeline-item failed" data-tooltip="2022: School override – Failed 31.4%">22</div>
+                    <div class="timeline-item failed" data-tooltip="2023: Override – Failed 46.7%">23</div>
+                    <div class="timeline-item passed" data-tooltip="2025: Mary Alley – Passed 68.8%">25</div>
+                    <div class="timeline-item passed" data-tooltip="2025: MHS roof/HVAC – Passed 73.8%">25</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="table-section">
+            <h2>Notable votes</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Question</th>
+                            <th class="hide-mobile">Type</th>
+                            <th>Cost</th>
+                            <th>Yes %</th>
+                            <th class="hide-mobile">Margin</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2019</td>
+                            <td>Bell/Gerry School construction</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$54.8M</td>
+                            <td>63.5%</td>
+                            <td class="vote-margin positive hide-mobile">+1,464</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2011</td>
+                            <td>Glover School design/construction</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$25.5M</td>
+                            <td>55.2%</td>
+                            <td class="vote-margin positive hide-mobile">+641</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>Infrastructure Bundle</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$24.4M</td>
+                            <td>60.6%</td>
+                            <td class="vote-margin positive hide-mobile">+1,169</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2008</td>
+                            <td>Village School renovation</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$21.8M</td>
+                            <td>65.4%</td>
+                            <td class="vote-margin positive hide-mobile">+1,128</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2025</td>
+                            <td>MHS roof and HVAC</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$8.6M</td>
+                            <td>73.8%</td>
+                            <td class="vote-margin positive hide-mobile">+2,840</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2018</td>
+                            <td>Abbot Hall renovation</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$9M</td>
+                            <td>71.3%</td>
+                            <td class="vote-margin positive hide-mobile">+801</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2019</td>
+                            <td>Fort Sewall repairs</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$750K</td>
+                            <td>83.2%</td>
+                            <td class="vote-margin positive hide-mobile">+3,589</td>
+                            <td><span class="result-badge passed">Passed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>School operating budget</td>
+                            <td class="hide-mobile">Override</td>
+                            <td>$3.05M</td>
+                            <td>31.4%</td>
+                            <td class="vote-margin negative hide-mobile">−2,127</td>
+                            <td><span class="result-badge failed">Failed</span></td>
+                        </tr>
+                        <tr>
+                            <td>2010</td>
+                            <td>Glover School construction</td>
+                            <td class="hide-mobile">Debt exclusion</td>
+                            <td>$28.8M</td>
+                            <td>49.4%</td>
+                            <td class="vote-margin negative hide-mobile">−71</td>
+                            <td><span class="result-badge failed">Failed</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section style="margin-bottom: 48px;">
+            <h2>Key insights</h2>
+            <div style="background: white; padding: 32px; border: 1px solid #e0dcd6;">
+                <p style="margin-bottom: 16px;"><strong>Debt exclusions pass; overrides don't.</strong> Voters approve debt exclusions 81 percent of the time but reject operating overrides 86 percent of the time. Only three overrides have passed since 1982.</p>
+                
+                <p style="margin-bottom: 16px;"><strong>2010 was a turning point.</strong> Voters rejected all 10 questions that June, the worst single-election defeat in town history. One year later, many of the same projects returned and passed.</p>
+                
+                <p style="margin-bottom: 16px;"><strong>The 2000s were the high-water mark.</strong> That decade saw 31 of 34 questions pass, a 91 percent approval rate that remains unmatched.</p>
+                
+                <p><strong>Recent margins are strong.</strong> The 2019 Fort Sewall repairs earned 83 percent support and the 2025 MHS roof project passed with nearly 74 percent — among the highest approval rates on record.</p>
+            </div>
+        </section>
+        
+        <footer>
+            <span class="the-marblehead">The Marblehead</span> <span class="independent">INDEPENDENT</span>
+        </footer>
+    </div>
+
+    <script>
+        // Touch support for timeline tooltips
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.setAttribute('tabindex', '0');
+            
+            item.addEventListener('touchstart', function(e) {
+                // Remove active class from all other items
+                document.querySelectorAll('.timeline-item.tooltip-active').forEach(el => {
+                    if (el !== this) el.classList.remove('tooltip-active');
+                });
+                // Toggle this item
+                this.classList.toggle('tooltip-active');
+            });
+        });
+        
+        // Close tooltips when tapping elsewhere
+        document.addEventListener('touchstart', function(e) {
+            if (!e.target.classList.contains('timeline-item')) {
+                document.querySelectorAll('.timeline-item.tooltip-active').forEach(el => {
+                    el.classList.remove('tooltip-active');
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
